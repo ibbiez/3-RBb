@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Convite Especial</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(#ff0000,#ffffff);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+/* intro pokebola */
+.intro{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:10;
+}
+
+.pokebola{
+width:120px;
+height:120px;
+border-radius:50%;
+background:linear-gradient(red 50%, white 50%);
+border:6px solid black;
+position:relative;
+animation:abrir 2s forwards;
+}
+
+.linha{
+position:absolute;
+top:50%;
+width:100%;
+height:6px;
+background:black;
+}
+
+.botao{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:30px;
+height:30px;
+background:white;
+border-radius:50%;
+border:6px solid black;
+}
+
+@keyframes abrir{
+0%{transform:scale(1);}
+100%{transform:scale(0); opacity:0;}
+}
+
+/* telas */
+.tela{
+display:none;
+width:90%;
+max-width:350px;
+}
+
+/* card */
+.card{
+background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+/* botão */
+button{
+margin-top:15px;
+padding:12px 20px;
+font-size:16px;
+border:none;
+border-radius:10px;
+background:#ffcc00;
+cursor:pointer;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* tela aceita */
+.aceito{
+background:black;
+color:white;
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+text-align:center;
+flex-direction:column;
+overflow-y:auto;
+padding:20px;
+}
+
+.energia{
+position:absolute;
+width:100%;
+height:100%;
+background:radial-gradient(circle, rgba(255,255,0,0.2), transparent);
+animation:pulsar 2s infinite;
+}
+
+@keyframes pulsar{
+0%{opacity:0.2;}
+50%{opacity:0.6;}
+100%{opacity:0.2;}
+}
+
+.texto{
+max-width:500px;
+z-index:1;
+}
+
+.texto p{
+margin-bottom:15px;
+line-height:1.5;
+}
+</style>
+</head>
+
+<body>
+
+<!-- pokebola -->
+<div class="intro">
+<div class="pokebola">
+<div class="linha"></div>
+<div class="botao"></div>
+</div>
+</div>
+
+<!-- convite -->
+<div class="tela" id="convite">
+<div class="card">
+
+<h1>Treinador!</h1>
+
+<p>Assim como todo treinador precisa de um parceiro...</p>
+
+<p>Eu preciso de alguém especial nessa jornada final.</p>
+
+<h2>Você aceita ser nosso padrinho do terceirão?</h2>
+
+<button onclick="aceitar()">Aceitar missão</button>
+
+</div>
+</div>
+
+<!-- tela final -->
+<div class="aceito" id="aceito">
+
+<div class="energia"></div>
+
+<div class="texto">
+
+<h1>Missão Aceita! 🎮</h1>
+
+<p>
+Ao longo da nossa trajetória, o senhor teve um papel que vai muito além da sala de aula. Sua forma de orientar, explicar e incentivar fez com que a turma se sentisse segura para aprender, errar, tentar de novo e evoluir. Sempre com paciência, clareza e respeito, o senhor contribuiu diretamente para o crescimento de cada um de nós.
+</p>
+
+<p>
+O 3º Redes “B” carrega muito do que aprendeu com o senhor: a organização do pensamento, a busca por soluções e a importância de seguir com responsabilidade e dedicação. São aprendizados que não ficam apenas no curso, mas que levamos para a vida e para o futuro profissional. Por isso, o senhor se tornou alguém muito especial para a nossa turma, uma referência que marcou a nossa história.
+</p>
+
+<p>
+Ter o senhor conosco neste momento final representa mais do que presença: é como ver um caminho bem construído chegar ao seu resultado, com tudo fazendo sentido e cada etapa tendo valido a pena. É a sensação de que o processo foi bem conduzido do começo ao fim.
+</p>
+
+<p>
+Diante disso, gostaríamos de fazer um convite muito especial: <strong>o senhor aceita ser o padrinho da formatura de 3º Redes “B”?</strong>
+</p>
+
+<p>
+Seria uma honra imensa contar com o senhor nesse momento tão importante para todos nós.
+</p>
+
+<p>
+Com carinho, respeito e admiração,<br>
+3º Redes “B”
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+window.onload = function(){
+
+setTimeout(()=>{
+const intro = document.querySelector(".intro");
+const convite = document.getElementById("convite");
+
+if(intro) intro.style.display = "none";
+if(convite) convite.style.display = "block";
+
+document.body.style.overflow = "auto";
+
+},2000);
+
+}
+
+function aceitar(){
+document.getElementById("convite").style.display="none";
+document.getElementById("aceito").style.display="flex";
+}
+
+</script>
+
+</body>
+</html>
